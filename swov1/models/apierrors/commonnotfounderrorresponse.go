@@ -23,6 +23,19 @@ const (
 func (e CommonNotFoundErrorResponseCode) ToPointer() *CommonNotFoundErrorResponseCode {
 	return &e
 }
+
+// CommonNotFoundErrorResponseCodeValues returns every known CommonNotFoundErrorResponseCode value in schema order.
+func CommonNotFoundErrorResponseCodeValues() []CommonNotFoundErrorResponseCode {
+	return []CommonNotFoundErrorResponseCode{
+		CommonNotFoundErrorResponseCodeAccessForbidden,
+		CommonNotFoundErrorResponseCodeInternalError,
+		CommonNotFoundErrorResponseCodeInvalidRequest,
+		CommonNotFoundErrorResponseCodeResourceConflict,
+		CommonNotFoundErrorResponseCodeResourceNotFound,
+		CommonNotFoundErrorResponseCodeServiceUnavailable,
+		CommonNotFoundErrorResponseCodeUnauthorized,
+	}
+}
 func (e *CommonNotFoundErrorResponseCode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -59,6 +72,15 @@ type CommonNotFoundErrorResponse struct {
 var _ error = &CommonNotFoundErrorResponse{}
 
 func (e *CommonNotFoundErrorResponse) Error() string {
+	if e != nil {
+		if e.Message != "" {
+			if e.Code != nil && *e.Code != "" {
+				return fmt.Sprintf("%v: %s", *e.Code, e.Message)
+			}
+			return e.Message
+		}
+	}
+
 	data, _ := json.Marshal(e)
 	return string(data)
 }

@@ -49,7 +49,6 @@ workflows:
       - stepId: getByName
         description: Retrieve the created metric by name
         operationId: getMetricByName
-        dependsOn: create
         parameters:
           - name: name
             in: path
@@ -67,7 +66,6 @@ workflows:
       - stepId: update
         description: Update the created composite metric
         operationId: updateCompositeMetric
-        dependsOn: getMetricByName
         parameters:
           - name: name
             in: path
@@ -88,7 +86,6 @@ workflows:
       - stepId: getUpdatedMetric
         description: Retrieve the updated metric to verify changes
         operationId: getMetricByName
-        dependsOn: update
         parameters:
           - name: name
             in: path
@@ -106,7 +103,6 @@ workflows:
       - stepId: delete
         description: Delete the composite metric
         operationId: deleteCompositeMetric
-        dependsOn: getUpdatedMetric
         parameters:
           - name: name
             in: path

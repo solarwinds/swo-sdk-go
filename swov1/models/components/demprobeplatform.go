@@ -18,6 +18,15 @@ const (
 func (e DemProbePlatform) ToPointer() *DemProbePlatform {
 	return &e
 }
+
+// DemProbePlatformValues returns every known DemProbePlatform value in schema order.
+func DemProbePlatformValues() []DemProbePlatform {
+	return []DemProbePlatform{
+		DemProbePlatformAws,
+		DemProbePlatformAzure,
+		DemProbePlatformGoogleCloud,
+	}
+}
 func (e *DemProbePlatform) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

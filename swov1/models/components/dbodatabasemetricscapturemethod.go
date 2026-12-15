@@ -19,6 +19,16 @@ const (
 func (e DboDatabaseMetricsCaptureMethod) ToPointer() *DboDatabaseMetricsCaptureMethod {
 	return &e
 }
+
+// DboDatabaseMetricsCaptureMethodValues returns every known DboDatabaseMetricsCaptureMethod value in schema order.
+func DboDatabaseMetricsCaptureMethodValues() []DboDatabaseMetricsCaptureMethod {
+	return []DboDatabaseMetricsCaptureMethod{
+		DboDatabaseMetricsCaptureMethodSniffer,
+		DboDatabaseMetricsCaptureMethodPoll,
+		DboDatabaseMetricsCaptureMethodProfiler,
+		DboDatabaseMetricsCaptureMethodSlowLog,
+	}
+}
 func (e *DboDatabaseMetricsCaptureMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -23,6 +23,17 @@ const (
 func (e DemGetWebsiteResponseStatus) ToPointer() *DemGetWebsiteResponseStatus {
 	return &e
 }
+
+// DemGetWebsiteResponseStatusValues returns every known DemGetWebsiteResponseStatus value in schema order.
+func DemGetWebsiteResponseStatusValues() []DemGetWebsiteResponseStatus {
+	return []DemGetWebsiteResponseStatus{
+		DemGetWebsiteResponseStatusUp,
+		DemGetWebsiteResponseStatusDown,
+		DemGetWebsiteResponseStatusPaused,
+		DemGetWebsiteResponseStatusMaintenance,
+		DemGetWebsiteResponseStatusUnknown,
+	}
+}
 func (e *DemGetWebsiteResponseStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -109,6 +120,14 @@ const (
 func (e DemGetWebsiteResponseFailingTestLocations) ToPointer() *DemGetWebsiteResponseFailingTestLocations {
 	return &e
 }
+
+// DemGetWebsiteResponseFailingTestLocationsValues returns every known DemGetWebsiteResponseFailingTestLocations value in schema order.
+func DemGetWebsiteResponseFailingTestLocationsValues() []DemGetWebsiteResponseFailingTestLocations {
+	return []DemGetWebsiteResponseFailingTestLocations{
+		DemGetWebsiteResponseFailingTestLocationsAll,
+		DemGetWebsiteResponseFailingTestLocationsAny,
+	}
+}
 func (e *DemGetWebsiteResponseFailingTestLocations) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -159,6 +178,14 @@ const (
 
 func (e DemGetWebsiteResponseOperator) ToPointer() *DemGetWebsiteResponseOperator {
 	return &e
+}
+
+// DemGetWebsiteResponseOperatorValues returns every known DemGetWebsiteResponseOperator value in schema order.
+func DemGetWebsiteResponseOperatorValues() []DemGetWebsiteResponseOperator {
+	return []DemGetWebsiteResponseOperator{
+		DemGetWebsiteResponseOperatorContains,
+		DemGetWebsiteResponseOperatorDoesNotContain,
+	}
 }
 func (e *DemGetWebsiteResponseOperator) UnmarshalJSON(data []byte) error {
 	var v string

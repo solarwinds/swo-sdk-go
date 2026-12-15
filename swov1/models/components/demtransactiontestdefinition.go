@@ -49,6 +49,14 @@ const (
 func (e DemTransactionTestDefinitionFailingTestLocations) ToPointer() *DemTransactionTestDefinitionFailingTestLocations {
 	return &e
 }
+
+// DemTransactionTestDefinitionFailingTestLocationsValues returns every known DemTransactionTestDefinitionFailingTestLocations value in schema order.
+func DemTransactionTestDefinitionFailingTestLocationsValues() []DemTransactionTestDefinitionFailingTestLocations {
+	return []DemTransactionTestDefinitionFailingTestLocations{
+		DemTransactionTestDefinitionFailingTestLocationsAll,
+		DemTransactionTestDefinitionFailingTestLocationsAny,
+	}
+}
 func (e *DemTransactionTestDefinitionFailingTestLocations) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

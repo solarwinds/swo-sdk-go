@@ -23,6 +23,17 @@ const (
 func (e DemOutageStatusStatus) ToPointer() *DemOutageStatusStatus {
 	return &e
 }
+
+// DemOutageStatusStatusValues returns every known DemOutageStatusStatus value in schema order.
+func DemOutageStatusStatusValues() []DemOutageStatusStatus {
+	return []DemOutageStatusStatus{
+		DemOutageStatusStatusUp,
+		DemOutageStatusStatusDown,
+		DemOutageStatusStatusMaintenance,
+		DemOutageStatusStatusPaused,
+		DemOutageStatusStatusUnknown,
+	}
+}
 func (e *DemOutageStatusStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

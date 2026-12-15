@@ -23,6 +23,19 @@ const (
 func (e CommonUnauthorizedErrorResponseCode) ToPointer() *CommonUnauthorizedErrorResponseCode {
 	return &e
 }
+
+// CommonUnauthorizedErrorResponseCodeValues returns every known CommonUnauthorizedErrorResponseCode value in schema order.
+func CommonUnauthorizedErrorResponseCodeValues() []CommonUnauthorizedErrorResponseCode {
+	return []CommonUnauthorizedErrorResponseCode{
+		CommonUnauthorizedErrorResponseCodeAccessForbidden,
+		CommonUnauthorizedErrorResponseCodeInternalError,
+		CommonUnauthorizedErrorResponseCodeInvalidRequest,
+		CommonUnauthorizedErrorResponseCodeResourceConflict,
+		CommonUnauthorizedErrorResponseCodeResourceNotFound,
+		CommonUnauthorizedErrorResponseCodeServiceUnavailable,
+		CommonUnauthorizedErrorResponseCodeUnauthorized,
+	}
+}
 func (e *CommonUnauthorizedErrorResponseCode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -59,6 +72,15 @@ type CommonUnauthorizedErrorResponse struct {
 var _ error = &CommonUnauthorizedErrorResponse{}
 
 func (e *CommonUnauthorizedErrorResponse) Error() string {
+	if e != nil {
+		if e.Message != "" {
+			if e.Code != nil && *e.Code != "" {
+				return fmt.Sprintf("%v: %s", *e.Code, e.Message)
+			}
+			return e.Message
+		}
+	}
+
 	data, _ := json.Marshal(e)
 	return string(data)
 }

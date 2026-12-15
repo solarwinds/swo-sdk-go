@@ -20,6 +20,15 @@ const (
 func (e SslMode) ToPointer() *SslMode {
 	return &e
 }
+
+// SslModeValues returns every known SslMode value in schema order.
+func SslModeValues() []SslMode {
+	return []SslMode{
+		SslModeRequire,
+		SslModeVerifyCa,
+		SslModeVerifyFull,
+	}
+}
 func (e *SslMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

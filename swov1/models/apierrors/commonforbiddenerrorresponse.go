@@ -23,6 +23,19 @@ const (
 func (e CommonForbiddenErrorResponseCode) ToPointer() *CommonForbiddenErrorResponseCode {
 	return &e
 }
+
+// CommonForbiddenErrorResponseCodeValues returns every known CommonForbiddenErrorResponseCode value in schema order.
+func CommonForbiddenErrorResponseCodeValues() []CommonForbiddenErrorResponseCode {
+	return []CommonForbiddenErrorResponseCode{
+		CommonForbiddenErrorResponseCodeAccessForbidden,
+		CommonForbiddenErrorResponseCodeInternalError,
+		CommonForbiddenErrorResponseCodeInvalidRequest,
+		CommonForbiddenErrorResponseCodeResourceConflict,
+		CommonForbiddenErrorResponseCodeResourceNotFound,
+		CommonForbiddenErrorResponseCodeServiceUnavailable,
+		CommonForbiddenErrorResponseCodeUnauthorized,
+	}
+}
 func (e *CommonForbiddenErrorResponseCode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -59,6 +72,15 @@ type CommonForbiddenErrorResponse struct {
 var _ error = &CommonForbiddenErrorResponse{}
 
 func (e *CommonForbiddenErrorResponse) Error() string {
+	if e != nil {
+		if e.Message != "" {
+			if e.Code != nil && *e.Code != "" {
+				return fmt.Sprintf("%v: %s", *e.Code, e.Message)
+			}
+			return e.Message
+		}
+	}
+
 	data, _ := json.Marshal(e)
 	return string(data)
 }

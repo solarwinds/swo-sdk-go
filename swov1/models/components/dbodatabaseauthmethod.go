@@ -21,6 +21,18 @@ const (
 func (e DboDatabaseAuthMethod) ToPointer() *DboDatabaseAuthMethod {
 	return &e
 }
+
+// DboDatabaseAuthMethodValues returns every known DboDatabaseAuthMethod value in schema order.
+func DboDatabaseAuthMethodValues() []DboDatabaseAuthMethod {
+	return []DboDatabaseAuthMethod{
+		DboDatabaseAuthMethodBasic,
+		DboDatabaseAuthMethodAwsiam,
+		DboDatabaseAuthMethodWindows,
+		DboDatabaseAuthMethodEntraclientsecret,
+		DboDatabaseAuthMethodEntraclientcert,
+		DboDatabaseAuthMethodCert,
+	}
+}
 func (e *DboDatabaseAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

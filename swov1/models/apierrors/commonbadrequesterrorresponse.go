@@ -23,6 +23,19 @@ const (
 func (e Code) ToPointer() *Code {
 	return &e
 }
+
+// CodeValues returns every known Code value in schema order.
+func CodeValues() []Code {
+	return []Code{
+		CodeAccessForbidden,
+		CodeInternalError,
+		CodeInvalidRequest,
+		CodeResourceConflict,
+		CodeResourceNotFound,
+		CodeServiceUnavailable,
+		CodeUnauthorized,
+	}
+}
 func (e *Code) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -61,6 +74,15 @@ type CommonBadRequestErrorResponse struct {
 var _ error = &CommonBadRequestErrorResponse{}
 
 func (e *CommonBadRequestErrorResponse) Error() string {
+	if e != nil {
+		if e.Message != "" {
+			if e.Code != nil && *e.Code != "" {
+				return fmt.Sprintf("%v: %s", *e.Code, e.Message)
+			}
+			return e.Message
+		}
+	}
+
 	data, _ := json.Marshal(e)
 	return string(data)
 }

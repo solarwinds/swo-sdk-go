@@ -2,7 +2,7 @@
 
 package swov1
 
-// Generated from OpenAPI doc version 1.0.20 and generator version 2.950.13
+// Generated from OpenAPI doc version 1.0.21 and generator version 2.973.3
 
 import (
 	"context"
@@ -152,12 +152,12 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *Swo {
 	sdk := &Swo{
-		SDKVersion: "0.16.1",
+		SDKVersion: "0.16.2",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.16.1 2.950.13 1.0.20 github.com/solarwinds/swo-sdk-go/swov1",
-			SDKVersion:        "0.16.1",
-			GenVersion:        "2.950.13",
-			OpenAPIDocVersion: "1.0.20",
+			UserAgent:         "speakeasy-sdk/go 0.16.2 2.973.3 1.0.21 github.com/solarwinds/swo-sdk-go/swov1",
+			SDKVersion:        "0.16.2",
+			GenVersion:        "2.973.3",
+			OpenAPIDocVersion: "1.0.21",
 			ServerList:        ServerList,
 			ServerVariables: []map[string]string{
 				{

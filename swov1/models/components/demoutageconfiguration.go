@@ -18,6 +18,14 @@ const (
 func (e FailingTestLocations) ToPointer() *FailingTestLocations {
 	return &e
 }
+
+// FailingTestLocationsValues returns every known FailingTestLocations value in schema order.
+func FailingTestLocationsValues() []FailingTestLocations {
+	return []FailingTestLocations{
+		FailingTestLocationsAll,
+		FailingTestLocationsAny,
+	}
+}
 func (e *FailingTestLocations) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
