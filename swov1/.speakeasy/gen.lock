@@ -11,8 +11,8 @@ management:
   repoSubDirectory: swov1
   installationURL: https://github.com/solarwinds/swo-sdk-go
 persistentEdits:
-  generation_id: 333c1bba-73ff-4924-b70c-88aa99fbfe05
-  pristine_commit_hash: 518823a9c11611abf0a8441c6692baf364def82c
+  generation_id: f3d188fc-c0a9-479d-b14a-7a56d2b71b24
+  pristine_commit_hash: 701721ecc170aa14fa06ce47cce66fb36a49e33a
   pristine_tree_hash: 32b46b9c11d739546631000ec126bbcd507ed776
 features:
   go:
