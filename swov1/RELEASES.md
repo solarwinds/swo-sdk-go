@@ -299,3 +299,13 @@ Based on:
 - [go v0.16.1] swov1
 ### Releases
 - [Go v0.16.1] https://github.com/solarwinds/swo-sdk-go/releases/tag/swov1/v0.16.1 - swov1
+
+## 2026-12-19 00:16:03
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.7 (2.973.8) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [go v0.16.2] swov1
+### Releases
+- [Go v0.16.2] https://github.com/solarwinds/swo-sdk-go/releases/tag/swov1/v0.16.2 - swov1

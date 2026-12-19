@@ -49,6 +49,14 @@ const (
 func (e DemWebsiteFailingTestLocations) ToPointer() *DemWebsiteFailingTestLocations {
 	return &e
 }
+
+// DemWebsiteFailingTestLocationsValues returns every known DemWebsiteFailingTestLocations value in schema order.
+func DemWebsiteFailingTestLocationsValues() []DemWebsiteFailingTestLocations {
+	return []DemWebsiteFailingTestLocations{
+		DemWebsiteFailingTestLocationsAll,
+		DemWebsiteFailingTestLocationsAny,
+	}
+}
 func (e *DemWebsiteFailingTestLocations) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -99,6 +107,14 @@ const (
 
 func (e Operator) ToPointer() *Operator {
 	return &e
+}
+
+// OperatorValues returns every known Operator value in schema order.
+func OperatorValues() []Operator {
+	return []Operator{
+		OperatorContains,
+		OperatorDoesNotContain,
+	}
 }
 func (e *Operator) UnmarshalJSON(data []byte) error {
 	var v string

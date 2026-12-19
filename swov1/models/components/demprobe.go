@@ -19,6 +19,15 @@ const (
 func (e Platform) ToPointer() *Platform {
 	return &e
 }
+
+// PlatformValues returns every known Platform value in schema order.
+func PlatformValues() []Platform {
+	return []Platform{
+		PlatformAws,
+		PlatformAzure,
+		PlatformGoogleCloud,
+	}
+}
 func (e *Platform) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

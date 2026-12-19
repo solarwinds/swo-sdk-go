@@ -23,6 +23,18 @@ const (
 func (e AggregateBy) ToPointer() *AggregateBy {
 	return &e
 }
+
+// AggregateByValues returns every known AggregateBy value in schema order.
+func AggregateByValues() []AggregateBy {
+	return []AggregateBy{
+		AggregateByAvg,
+		AggregateByCount,
+		AggregateByMin,
+		AggregateByMax,
+		AggregateBySum,
+		AggregateByLast,
+	}
+}
 func (e *AggregateBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -62,6 +74,18 @@ const (
 func (e PreGroupByMethod) ToPointer() *PreGroupByMethod {
 	return &e
 }
+
+// PreGroupByMethodValues returns every known PreGroupByMethod value in schema order.
+func PreGroupByMethodValues() []PreGroupByMethod {
+	return []PreGroupByMethod{
+		PreGroupByMethodAvg,
+		PreGroupByMethodCount,
+		PreGroupByMethodMin,
+		PreGroupByMethodMax,
+		PreGroupByMethodSum,
+		PreGroupByMethodLast,
+	}
+}
 func (e *PreGroupByMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -97,6 +121,14 @@ const (
 func (e SeriesType) ToPointer() *SeriesType {
 	return &e
 }
+
+// SeriesTypeValues returns every known SeriesType value in schema order.
+func SeriesTypeValues() []SeriesType {
+	return []SeriesType{
+		SeriesTypeTimeseries,
+		SeriesTypeScalar,
+	}
+}
 func (e *SeriesType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -125,6 +157,16 @@ const (
 
 func (e FillMethod) ToPointer() *FillMethod {
 	return &e
+}
+
+// FillMethodValues returns every known FillMethod value in schema order.
+func FillMethodValues() []FillMethod {
+	return []FillMethod{
+		FillMethodNone,
+		FillMethodZeroFill,
+		FillMethodNullFill,
+		FillMethodLastValueFill,
+	}
 }
 func (e *FillMethod) UnmarshalJSON(data []byte) error {
 	var v string

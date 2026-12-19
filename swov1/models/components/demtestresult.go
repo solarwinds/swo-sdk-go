@@ -20,6 +20,14 @@ const (
 func (e DemTestResultStatus) ToPointer() *DemTestResultStatus {
 	return &e
 }
+
+// DemTestResultStatusValues returns every known DemTestResultStatus value in schema order.
+func DemTestResultStatusValues() []DemTestResultStatus {
+	return []DemTestResultStatus{
+		DemTestResultStatusUp,
+		DemTestResultStatusDown,
+	}
+}
 func (e *DemTestResultStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -49,6 +57,17 @@ const (
 
 func (e Phase) ToPointer() *Phase {
 	return &e
+}
+
+// PhaseValues returns every known Phase value in schema order.
+func PhaseValues() []Phase {
+	return []Phase{
+		PhaseResolve,
+		PhaseConnection,
+		PhaseRequest,
+		PhaseResponse,
+		PhaseUnknown,
+	}
 }
 func (e *Phase) UnmarshalJSON(data []byte) error {
 	var v string

@@ -49,6 +49,14 @@ const (
 func (e DemURIAvailabilityCheckSettingsInputFailingTestLocations) ToPointer() *DemURIAvailabilityCheckSettingsInputFailingTestLocations {
 	return &e
 }
+
+// DemURIAvailabilityCheckSettingsInputFailingTestLocationsValues returns every known DemURIAvailabilityCheckSettingsInputFailingTestLocations value in schema order.
+func DemURIAvailabilityCheckSettingsInputFailingTestLocationsValues() []DemURIAvailabilityCheckSettingsInputFailingTestLocations {
+	return []DemURIAvailabilityCheckSettingsInputFailingTestLocations{
+		DemURIAvailabilityCheckSettingsInputFailingTestLocationsAll,
+		DemURIAvailabilityCheckSettingsInputFailingTestLocationsAny,
+	}
+}
 func (e *DemURIAvailabilityCheckSettingsInputFailingTestLocations) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

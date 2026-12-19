@@ -49,6 +49,14 @@ const (
 func (e DemURIAvailabilityCheckSettingsFailingTestLocations) ToPointer() *DemURIAvailabilityCheckSettingsFailingTestLocations {
 	return &e
 }
+
+// DemURIAvailabilityCheckSettingsFailingTestLocationsValues returns every known DemURIAvailabilityCheckSettingsFailingTestLocations value in schema order.
+func DemURIAvailabilityCheckSettingsFailingTestLocationsValues() []DemURIAvailabilityCheckSettingsFailingTestLocations {
+	return []DemURIAvailabilityCheckSettingsFailingTestLocations{
+		DemURIAvailabilityCheckSettingsFailingTestLocationsAll,
+		DemURIAvailabilityCheckSettingsFailingTestLocationsAny,
+	}
+}
 func (e *DemURIAvailabilityCheckSettingsFailingTestLocations) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -238,6 +246,16 @@ const (
 
 func (e Protocol) ToPointer() *Protocol {
 	return &e
+}
+
+// ProtocolValues returns every known Protocol value in schema order.
+func ProtocolValues() []Protocol {
+	return []Protocol{
+		ProtocolDNS,
+		ProtocolPing,
+		ProtocolTCP,
+		ProtocolUDP,
+	}
 }
 func (e *Protocol) UnmarshalJSON(data []byte) error {
 	var v string

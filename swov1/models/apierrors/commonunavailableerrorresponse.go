@@ -23,6 +23,19 @@ const (
 func (e CommonUnavailableErrorResponseCode) ToPointer() *CommonUnavailableErrorResponseCode {
 	return &e
 }
+
+// CommonUnavailableErrorResponseCodeValues returns every known CommonUnavailableErrorResponseCode value in schema order.
+func CommonUnavailableErrorResponseCodeValues() []CommonUnavailableErrorResponseCode {
+	return []CommonUnavailableErrorResponseCode{
+		CommonUnavailableErrorResponseCodeAccessForbidden,
+		CommonUnavailableErrorResponseCodeInternalError,
+		CommonUnavailableErrorResponseCodeInvalidRequest,
+		CommonUnavailableErrorResponseCodeResourceConflict,
+		CommonUnavailableErrorResponseCodeResourceNotFound,
+		CommonUnavailableErrorResponseCodeServiceUnavailable,
+		CommonUnavailableErrorResponseCodeUnauthorized,
+	}
+}
 func (e *CommonUnavailableErrorResponseCode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -59,6 +72,15 @@ type CommonUnavailableErrorResponse struct {
 var _ error = &CommonUnavailableErrorResponse{}
 
 func (e *CommonUnavailableErrorResponse) Error() string {
+	if e != nil {
+		if e.Message != "" {
+			if e.Code != nil && *e.Code != "" {
+				return fmt.Sprintf("%v: %s", *e.Code, e.Message)
+			}
+			return e.Message
+		}
+	}
+
 	data, _ := json.Marshal(e)
 	return string(data)
 }

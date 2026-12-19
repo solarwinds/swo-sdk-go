@@ -17,6 +17,14 @@ const (
 func (e MetricsMetricSeriesType) ToPointer() *MetricsMetricSeriesType {
 	return &e
 }
+
+// MetricsMetricSeriesTypeValues returns every known MetricsMetricSeriesType value in schema order.
+func MetricsMetricSeriesTypeValues() []MetricsMetricSeriesType {
+	return []MetricsMetricSeriesType{
+		MetricsMetricSeriesTypeTimeseries,
+		MetricsMetricSeriesTypeScalar,
+	}
+}
 func (e *MetricsMetricSeriesType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

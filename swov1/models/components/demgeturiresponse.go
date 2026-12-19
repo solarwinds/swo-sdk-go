@@ -23,6 +23,17 @@ const (
 func (e DemGetURIResponseStatus) ToPointer() *DemGetURIResponseStatus {
 	return &e
 }
+
+// DemGetURIResponseStatusValues returns every known DemGetURIResponseStatus value in schema order.
+func DemGetURIResponseStatusValues() []DemGetURIResponseStatus {
+	return []DemGetURIResponseStatus{
+		DemGetURIResponseStatusUp,
+		DemGetURIResponseStatusDown,
+		DemGetURIResponseStatusPaused,
+		DemGetURIResponseStatusMaintenance,
+		DemGetURIResponseStatusUnknown,
+	}
+}
 func (e *DemGetURIResponseStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
