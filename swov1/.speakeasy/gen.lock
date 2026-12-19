@@ -3,17 +3,17 @@ id: 211f109d-fefa-4e6d-8a41-db1221672b8a
 management:
   docChecksum: 50f7e2852b9395d1fd047b1bbc5b3738
   docVersion: 1.0.21
-  speakeasyVersion: 1.814.6
-  generationVersion: 2.973.6
+  speakeasyVersion: 1.814.7
+  generationVersion: 2.973.8
   releaseVersion: 0.16.2
   configChecksum: 92345b33aec9d0922b9c87b0ef39bb75
   repoURL: https://github.com/solarwinds/swo-sdk-go.git
   repoSubDirectory: swov1
   installationURL: https://github.com/solarwinds/swo-sdk-go
 persistentEdits:
-  generation_id: 995ec279-9f96-403b-8c37-0c06b4cda6e1
-  pristine_commit_hash: ea16c1ffc512ffab15026fbc3070a0ed75145436
-  pristine_tree_hash: 6c0f62aba3bc52a97c3f61adff50e40dbdfae2fa
+  generation_id: d35e7dec-42a6-4c86-852a-5fbbd728b972
+  pristine_commit_hash: 99a4dffd27baa4feb84ee7614a7d928e3c765d61
+  pristine_tree_hash: 6c27a78f17e5a57529339151dd3c7caf2eabb716
 features:
   go:
     additionalDependencies: 0.1.0
@@ -2061,8 +2061,8 @@ trackedFiles:
     pristine_git_object: 767002c7898128324d8741ce9c534bd466492169
   swo.go:
     id: ae46c351d88b
-    last_write_checksum: sha1:c2c31c6765ca22df969601fff232e824aa6c895e
-    pristine_git_object: e25d85c661961681224d861b485529021957e7f7
+    last_write_checksum: sha1:2fe42531ea6ba03227b248f3c2765053e6cc7f3d
+    pristine_git_object: 1766b0add3dca3018037b6c74f7b6b4f0ad0f9ea
   tests/files.go:
     id: 359d10a9a396
     last_write_checksum: sha1:3a57aaa312f7138b23a5506dd3214bffe80bc1cb

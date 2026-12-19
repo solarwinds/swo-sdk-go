@@ -2,7 +2,7 @@
 
 package swov1
 
-// Generated from OpenAPI doc version 1.0.21 and generator version 2.973.6
+// Generated from OpenAPI doc version 1.0.21 and generator version 2.973.8
 
 import (
 	"context"
@@ -154,9 +154,9 @@ func New(opts ...SDKOption) *Swo {
 	sdk := &Swo{
 		SDKVersion: "0.16.2",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.16.2 2.973.6 1.0.21 github.com/solarwinds/swo-sdk-go/swov1",
+			UserAgent:         "speakeasy-sdk/go 0.16.2 2.973.8 1.0.21 github.com/solarwinds/swo-sdk-go/swov1",
 			SDKVersion:        "0.16.2",
-			GenVersion:        "2.973.6",
+			GenVersion:        "2.973.8",
 			OpenAPIDocVersion: "1.0.21",
 			ServerList:        ServerList,
 			ServerVariables: []map[string]string{
