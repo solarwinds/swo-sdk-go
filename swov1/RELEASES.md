@@ -300,7 +300,7 @@ Based on:
 ### Releases
 - [Go v0.16.1] https://github.com/solarwinds/swo-sdk-go/releases/tag/swov1/v0.16.1 - swov1
 
-## 2026-12-20 00:17:14
+## 2026-12-21 00:18:03
 ### Changes
 Based on:
 - OpenAPI Doc  
