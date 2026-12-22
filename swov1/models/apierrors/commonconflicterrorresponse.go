@@ -23,6 +23,19 @@ const (
 func (e CommonConflictErrorResponseCode) ToPointer() *CommonConflictErrorResponseCode {
 	return &e
 }
+
+// CommonConflictErrorResponseCodeValues returns every known CommonConflictErrorResponseCode value in schema order.
+func CommonConflictErrorResponseCodeValues() []CommonConflictErrorResponseCode {
+	return []CommonConflictErrorResponseCode{
+		CommonConflictErrorResponseCodeAccessForbidden,
+		CommonConflictErrorResponseCodeInternalError,
+		CommonConflictErrorResponseCodeInvalidRequest,
+		CommonConflictErrorResponseCodeResourceConflict,
+		CommonConflictErrorResponseCodeResourceNotFound,
+		CommonConflictErrorResponseCodeServiceUnavailable,
+		CommonConflictErrorResponseCodeUnauthorized,
+	}
+}
 func (e *CommonConflictErrorResponseCode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -61,6 +74,15 @@ type CommonConflictErrorResponse struct {
 var _ error = &CommonConflictErrorResponse{}
 
 func (e *CommonConflictErrorResponse) Error() string {
+	if e != nil {
+		if e.Message != "" {
+			if e.Code != nil && *e.Code != "" {
+				return fmt.Sprintf("%v: %s", *e.Code, e.Message)
+			}
+			return e.Message
+		}
+	}
+
 	data, _ := json.Marshal(e)
 	return string(data)
 }

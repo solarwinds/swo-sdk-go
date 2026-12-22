@@ -41,6 +41,38 @@ const (
 func (e DemTransactionCommandName) ToPointer() *DemTransactionCommandName {
 	return &e
 }
+
+// DemTransactionCommandNameValues returns every known DemTransactionCommandName value in schema order.
+func DemTransactionCommandNameValues() []DemTransactionCommandName {
+	return []DemTransactionCommandName{
+		DemTransactionCommandNameAssertChecked,
+		DemTransactionCommandNameAssertElementNotPresent,
+		DemTransactionCommandNameAssertElementPresent,
+		DemTransactionCommandNameAssertNotChecked,
+		DemTransactionCommandNameAssertNotSelectedValue,
+		DemTransactionCommandNameAssertNotText,
+		DemTransactionCommandNameAssertSelectedValue,
+		DemTransactionCommandNameAssertText,
+		DemTransactionCommandNameAssertValue,
+		DemTransactionCommandNameCheck,
+		DemTransactionCommandNameClick,
+		DemTransactionCommandNameClickAt,
+		DemTransactionCommandNameOpen,
+		DemTransactionCommandNamePause,
+		DemTransactionCommandNameSwoAssertTextContains,
+		DemTransactionCommandNameSwoAssertTextNotContains,
+		DemTransactionCommandNameSwoAssertValueContains,
+		DemTransactionCommandNameSwoAssertValueNotContains,
+		DemTransactionCommandNameSelect,
+		DemTransactionCommandNameSelectFrame,
+		DemTransactionCommandNameSubmit,
+		DemTransactionCommandNameSwoAssertURL,
+		DemTransactionCommandNameSwoWaitForElementTextContains,
+		DemTransactionCommandNameType,
+		DemTransactionCommandNameUncheck,
+		DemTransactionCommandNameWaitForElementPresent,
+	}
+}
 func (e *DemTransactionCommandName) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

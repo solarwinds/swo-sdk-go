@@ -21,6 +21,18 @@ const (
 func (e DboDatabaseType) ToPointer() *DboDatabaseType {
 	return &e
 }
+
+// DboDatabaseTypeValues returns every known DboDatabaseType value in schema order.
+func DboDatabaseTypeValues() []DboDatabaseType {
+	return []DboDatabaseType{
+		DboDatabaseTypeMysql,
+		DboDatabaseTypeMongo,
+		DboDatabaseTypeMssql,
+		DboDatabaseTypeRedis,
+		DboDatabaseTypePgsql,
+		DboDatabaseTypeOracle,
+	}
+}
 func (e *DboDatabaseType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

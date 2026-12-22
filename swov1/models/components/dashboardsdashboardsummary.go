@@ -81,6 +81,15 @@ const (
 func (e DashboardsDashboardSummaryType) ToPointer() *DashboardsDashboardSummaryType {
 	return &e
 }
+
+// DashboardsDashboardSummaryTypeValues returns every known DashboardsDashboardSummaryType value in schema order.
+func DashboardsDashboardSummaryTypeValues() []DashboardsDashboardSummaryType {
+	return []DashboardsDashboardSummaryType{
+		DashboardsDashboardSummaryTypeCustom,
+		DashboardsDashboardSummaryTypeSystem,
+		DashboardsDashboardSummaryTypeDemAvailability,
+	}
+}
 func (e *DashboardsDashboardSummaryType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

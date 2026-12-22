@@ -21,6 +21,15 @@ const (
 func (e EntitiesEntityCategory) ToPointer() *EntitiesEntityCategory {
 	return &e
 }
+
+// EntitiesEntityCategoryValues returns every known EntitiesEntityCategory value in schema order.
+func EntitiesEntityCategoryValues() []EntitiesEntityCategory {
+	return []EntitiesEntityCategory{
+		EntitiesEntityCategoryGood,
+		EntitiesEntityCategoryBad,
+		EntitiesEntityCategoryModerate,
+	}
+}
 func (e *EntitiesEntityCategory) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -78,6 +87,19 @@ const (
 
 func (e State) ToPointer() *State {
 	return &e
+}
+
+// StateValues returns every known State value in schema order.
+func StateValues() []State {
+	return []State{
+		StateGood,
+		StateModerate,
+		StateAtRisk,
+		StateDegraded,
+		StateBad,
+		StateUnknown,
+		StateDisabled,
+	}
 }
 func (e *State) UnmarshalJSON(data []byte) error {
 	var v string

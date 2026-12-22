@@ -1,20 +1,20 @@
-speakeasyVersion: 1.803.2
+speakeasyVersion: 1.814.7
 sources:
     swov1:
         sourceNamespace: solar-winds-observability
-        sourceRevisionDigest: sha256:af37547a13b261238a28af1758a9f2a900a079ffd24af1f8fb156d00a7d30e41
-        sourceBlobDigest: sha256:cddca60fec85b767cbdd32e9a68c149381dbadab62287716cf2620d52ce1435f
+        sourceRevisionDigest: sha256:63667468dbd44c6e4fb8544f104d01d2478a09351165b57030b999eade173e1c
+        sourceBlobDigest: sha256:569e72e35513ef63577ea44ff37ea758d194d71eb318b2755f2836bc9c335d88
         tags:
             - latest
-            - 1.0.20
+            - 1.0.21
 targets:
     swov1:
         source: swov1
         sourceNamespace: solar-winds-observability
-        sourceRevisionDigest: sha256:af37547a13b261238a28af1758a9f2a900a079ffd24af1f8fb156d00a7d30e41
-        sourceBlobDigest: sha256:cddca60fec85b767cbdd32e9a68c149381dbadab62287716cf2620d52ce1435f
+        sourceRevisionDigest: sha256:63667468dbd44c6e4fb8544f104d01d2478a09351165b57030b999eade173e1c
+        sourceBlobDigest: sha256:569e72e35513ef63577ea44ff37ea758d194d71eb318b2755f2836bc9c335d88
         codeSamplesNamespace: solar-winds-observability-go-code-samples
-        codeSamplesRevisionDigest: sha256:00612bd0c61b2e56be0f6b5d1832f66ca15cc53b9fe8df91cb7b08284b86eda1
+        codeSamplesRevisionDigest: sha256:65af5caeb88245057aa9512c9b03cc10216ab1ac0b718d1043936de18ad05882
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

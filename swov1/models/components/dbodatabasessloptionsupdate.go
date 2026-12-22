@@ -20,6 +20,15 @@ const (
 func (e DboDatabaseSslOptionsUpdateSslMode) ToPointer() *DboDatabaseSslOptionsUpdateSslMode {
 	return &e
 }
+
+// DboDatabaseSslOptionsUpdateSslModeValues returns every known DboDatabaseSslOptionsUpdateSslMode value in schema order.
+func DboDatabaseSslOptionsUpdateSslModeValues() []DboDatabaseSslOptionsUpdateSslMode {
+	return []DboDatabaseSslOptionsUpdateSslMode{
+		DboDatabaseSslOptionsUpdateSslModeRequire,
+		DboDatabaseSslOptionsUpdateSslModeVerifyCa,
+		DboDatabaseSslOptionsUpdateSslModeVerifyFull,
+	}
+}
 func (e *DboDatabaseSslOptionsUpdateSslMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -25,6 +25,21 @@ const (
 func (e MetricsMetricForbiddenErrorResponseCode) ToPointer() *MetricsMetricForbiddenErrorResponseCode {
 	return &e
 }
+
+// MetricsMetricForbiddenErrorResponseCodeValues returns every known MetricsMetricForbiddenErrorResponseCode value in schema order.
+func MetricsMetricForbiddenErrorResponseCodeValues() []MetricsMetricForbiddenErrorResponseCode {
+	return []MetricsMetricForbiddenErrorResponseCode{
+		MetricsMetricForbiddenErrorResponseCodeCannotModifyMetric,
+		MetricsMetricForbiddenErrorResponseCodeMetricNameExists,
+		MetricsMetricForbiddenErrorResponseCodeAccessForbidden,
+		MetricsMetricForbiddenErrorResponseCodeInternalError,
+		MetricsMetricForbiddenErrorResponseCodeInvalidRequest,
+		MetricsMetricForbiddenErrorResponseCodeResourceConflict,
+		MetricsMetricForbiddenErrorResponseCodeResourceNotFound,
+		MetricsMetricForbiddenErrorResponseCodeServiceUnavailable,
+		MetricsMetricForbiddenErrorResponseCodeUnauthorized,
+	}
+}
 func (e *MetricsMetricForbiddenErrorResponseCode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -65,6 +80,15 @@ type MetricsMetricForbiddenErrorResponse struct {
 var _ error = &MetricsMetricForbiddenErrorResponse{}
 
 func (e *MetricsMetricForbiddenErrorResponse) Error() string {
+	if e != nil {
+		if e.Message != "" {
+			if e.Code != nil && *e.Code != "" {
+				return fmt.Sprintf("%v: %s", *e.Code, e.Message)
+			}
+			return e.Message
+		}
+	}
+
 	data, _ := json.Marshal(e)
 	return string(data)
 }

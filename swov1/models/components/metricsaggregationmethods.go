@@ -21,6 +21,18 @@ const (
 func (e MetricsAggregationMethods) ToPointer() *MetricsAggregationMethods {
 	return &e
 }
+
+// MetricsAggregationMethodsValues returns every known MetricsAggregationMethods value in schema order.
+func MetricsAggregationMethodsValues() []MetricsAggregationMethods {
+	return []MetricsAggregationMethods{
+		MetricsAggregationMethodsAvg,
+		MetricsAggregationMethodsCount,
+		MetricsAggregationMethodsMin,
+		MetricsAggregationMethodsMax,
+		MetricsAggregationMethodsSum,
+		MetricsAggregationMethodsLast,
+	}
+}
 func (e *MetricsAggregationMethods) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

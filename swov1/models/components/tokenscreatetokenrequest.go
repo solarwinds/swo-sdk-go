@@ -39,6 +39,13 @@ const (
 func (e TokensCreateTokenRequestType) ToPointer() *TokensCreateTokenRequestType {
 	return &e
 }
+
+// TokensCreateTokenRequestTypeValues returns every known TokensCreateTokenRequestType value in schema order.
+func TokensCreateTokenRequestTypeValues() []TokensCreateTokenRequestType {
+	return []TokensCreateTokenRequestType{
+		TokensCreateTokenRequestTypeIngestion,
+	}
+}
 func (e *TokensCreateTokenRequestType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

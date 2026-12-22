@@ -18,6 +18,15 @@ const (
 func (e DemSortDirectionParam) ToPointer() *DemSortDirectionParam {
 	return &e
 }
+
+// DemSortDirectionParamValues returns every known DemSortDirectionParam value in schema order.
+func DemSortDirectionParamValues() []DemSortDirectionParam {
+	return []DemSortDirectionParam{
+		DemSortDirectionParamBackward,
+		DemSortDirectionParamForward,
+		DemSortDirectionParamTail,
+	}
+}
 func (e *DemSortDirectionParam) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

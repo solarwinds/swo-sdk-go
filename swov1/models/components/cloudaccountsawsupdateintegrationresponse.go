@@ -18,6 +18,14 @@ const (
 func (e IntegrationType) ToPointer() *IntegrationType {
 	return &e
 }
+
+// IntegrationTypeValues returns every known IntegrationType value in schema order.
+func IntegrationTypeValues() []IntegrationType {
+	return []IntegrationType{
+		IntegrationTypeStreaming,
+		IntegrationTypePolling,
+	}
+}
 func (e *IntegrationType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
